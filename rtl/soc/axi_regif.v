@@ -46,4 +46,4 @@ module axi_regif #(
     reg        rvalid_reg;
     reg [31:0] rdata_reg;
 
-    
+endmodule 
