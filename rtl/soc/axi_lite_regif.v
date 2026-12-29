@@ -1,4 +1,4 @@
-module axi_regif #(
+module axi_lite_regif #(
     parameter [1:0] BRESP_VALID = 2'b00,
     parameter [1:0] RRESP_VALID = 2'b00
 )(
@@ -58,9 +58,9 @@ module axi_regif #(
     wire did_ar   = arvalid && arready;
 
     assign wr_en   = do_write;
-    assign wr_addr = awpend ? awaddr_reg : awaddr;
-    assign wr_data = wpend  ? wdata_reg  : wdata;
-    assign wr_strb = wpend  ? wstrb_reg  : wstrb;
+    assign wr_addr = aw_pend ? awaddr_reg : awaddr;
+    assign wr_data = w_pend  ? wdata_reg  : wdata;
+    assign wr_strb = w_pend  ? wstrb_reg  : wstrb;
     assign rd_en   = did_ar;
     assign rd_addr = araddr;
 
