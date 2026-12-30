@@ -31,4 +31,4 @@ module axi_uart (
     output [7:0] dbg_tx_byte
 );
 
-    
+endmodule

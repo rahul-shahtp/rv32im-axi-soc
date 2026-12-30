@@ -1,5 +1,5 @@
 module axi_ram #(
-    parameter AW = 16;
+    parameter AW = 16
 )(
     input clk,
     input rst,
@@ -40,7 +40,7 @@ module axi_ram #(
 
     wire [AW-3:0] wr_idx  = wr_addr[AW-1:2];
     wire [AW-3:0] rd_idx  = rd_addr[AW-1:2];
-    wire [31:0]   rd_data = mem[rd_idx];
+    assign rd_data = mem[rd_idx];
 
     always @(posedge clk) begin
          if (wr_en) begin
