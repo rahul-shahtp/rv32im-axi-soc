@@ -1,8 +1,8 @@
 module axi_ram #(
     parameter AW = 16
 )(
-    input clk,
-    input rst,
+    input          clk,
+    input          rst,
 
     input   [31:0] awaddr,
     input          awvalid,

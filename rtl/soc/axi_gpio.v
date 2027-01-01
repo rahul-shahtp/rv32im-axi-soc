@@ -1,6 +1,6 @@
 module axi_gpio (
-    input clk,
-    input rst,
+    input          clk,
+    input          rst,
 
     input   [31:0] awaddr,
     input          awvalid,
