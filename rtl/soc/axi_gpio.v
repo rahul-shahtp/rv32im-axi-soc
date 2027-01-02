@@ -29,7 +29,7 @@ module axi_gpio (
     output [31:0] gpio_dir
 );
 
-    wire [31:0] wr_en;
+    wire        wr_en;
     wire [31:0] wr_addr;
     wire [31:0] wr_data;
     wire [3:0]  wr_strb;
@@ -46,9 +46,19 @@ module axi_gpio (
             gpio_dir_reg <= 32'h0;
         end else if (wr_en) begin
             case (wr_addr[7:0])
-                8'h00 : gpio_out_reg <= wr_data;
-                8'h08 : gpio_dir_reg <= wr_data;
-                default : ;
+                8'h00: begin
+                    if (wr_strb[0]) gpio_out_reg[7:0]   <= wr_data[7:0];
+                    if (wr_strb[1]) gpio_out_reg[15:8]  <= wr_data[15:8];
+                    if (wr_strb[2]) gpio_out_reg[23:16] <= wr_data[23:16];
+                    if (wr_strb[3]) gpio_out_reg[31:24] <= wr_data[31:24];
+                end
+                8'h08: begin
+                    if (wr_strb[0]) gpio_dir_reg[7:0]   <= wr_data[7:0];
+                    if (wr_strb[1]) gpio_dir_reg[15:8]  <= wr_data[15:8];
+                    if (wr_strb[2]) gpio_dir_reg[23:16] <= wr_data[23:16];
+                    if (wr_strb[3]) gpio_dir_reg[31:24] <= wr_data[31:24];
+                end
+                default: ;
             endcase
         end
     end

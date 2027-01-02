@@ -46,10 +46,20 @@ module axi_timer (
             end
             if (wr_en) begin
                 case (wr_addr[7:0])
-                    8'h00: count_reg   <= wr_data;
-                    8'h04: enable_reg  <= wr_data[0];
-                    8'h08: compare_reg <= wr_data;
-                    8'h0C: match_reg   <= 1'b0;
+                    8'h00: begin
+                        if (wr_strb[0]) count_reg[7:0]   <= wr_data[7:0];
+                        if (wr_strb[1]) count_reg[15:8]  <= wr_data[15:8];
+                        if (wr_strb[2]) count_reg[23:16] <= wr_data[23:16];
+                        if (wr_strb[3]) count_reg[31:24] <= wr_data[31:24];
+                    end
+                    8'h04: if (wr_strb[0]) enable_reg <= wr_data[0];
+                    8'h08: begin
+                        if (wr_strb[0]) compare_reg[7:0]   <= wr_data[7:0];
+                        if (wr_strb[1]) compare_reg[15:8]  <= wr_data[15:8];
+                        if (wr_strb[2]) compare_reg[23:16] <= wr_data[23:16];
+                        if (wr_strb[3]) compare_reg[31:24] <= wr_data[31:24];
+                    end
+                    8'h0C: if (wr_strb[0]) match_reg <= 1'b0;
                     default: ;
                 endcase
             end
