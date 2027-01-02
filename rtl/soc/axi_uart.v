@@ -48,7 +48,7 @@ module axi_uart #(
     reg        tx_out_reg;
 
     wire wr_txdata = wr_en && (wr_addr[7:0] == 8'h00);
-    wire tx_start  = wr_txdata && !tx_busy_reg;
+    wire tx_start  = wr_txdata && wr_strb[0] && !tx_busy_reg;
 
     assign tx           = tx_out_reg;
     assign dbg_tx_valid = tx_start;

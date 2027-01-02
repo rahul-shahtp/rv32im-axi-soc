@@ -35,7 +35,7 @@ module axi_ram #(
     wire [31:0] rd_addr;
     wire [31:0] rd_data;
 
-    localparam depth = (2 << (AW-2));
+    localparam depth = (1 << (AW-2));
     reg [31:0] mem [0:depth-1];
 
     wire [AW-3:0] wr_idx  = wr_addr[AW-1:2];
