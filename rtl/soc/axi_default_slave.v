@@ -35,8 +35,8 @@ module axi_default_slave(
 
 
     axi_lite_regif #(
-        .BRESP_valid(2'b11),
-        .RRESP_valid(2'b11)
+        .BRESP_VALID(2'b11),
+        .RRESP_VALID(2'b11)
     ) u_regif(
         .clk(clk),
         .rst(rst),

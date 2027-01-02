@@ -82,32 +82,32 @@ module axi_lite_regif #(
             bvalid_reg <= 1'b0;
             rvalid_reg <= 1'b0;
             rdata_reg  <= 32'h0;
-        end
+        end else begin
+            if (did_aw) begin
+                aw_pend    <= 1'b1;
+                awaddr_reg <= awaddr;
+            end
 
-        if (did_aw) begin
-            aw_pend    <= 1'b1;
-            awaddr_reg <= awaddr;
-        end
+            if (did_w) begin
+                w_pend     <= 1'b1;
+                wdata_reg  <= wdata;
+                wstrb_reg  <= wstrb;
+            end 
 
-        if (did_w) begin
-            w_pend     <= 1'b1;
-            wdata_reg  <= wdata;
-            wstrb_reg  <= wstrb;
-        end 
+            if (do_write) begin
+                aw_pend    <= 1'b0;
+                w_pend     <= 1'b0;
+                bvalid_reg <= 1'b1;
+            end else if (bready && bvalid) begin
+                bvalid_reg <= 1'b0;
+            end
 
-        if (do_write) begin
-            aw_pend <= 1'b0;
-            w_pend  <= 1'b0;
-            bvalid_reg <= 1'b1;
-        end else if (bready && bvalid) begin
-            bvalid_reg <= 1'b0;
-        end
-
-        if (did_ar) begin
-            rvalid_reg <= 1'b1;
-            rdata_reg  <= rd_data;
-        end else if (rready && rvalid) begin
-            rvalid_reg <= 1'b0;
+            if (did_ar) begin
+                rvalid_reg <= 1'b1;
+                rdata_reg  <= rd_data;
+            end else if (rready && rvalid) begin
+                rvalid_reg <= 1'b0;
+            end
         end
     end
 
