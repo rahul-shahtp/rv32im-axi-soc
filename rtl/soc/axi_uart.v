@@ -57,28 +57,28 @@ module axi_uart #(
     always @(posedge clk) begin
         if(rst) begin
             tx_data_reg <= 8'h00;
-            tx_bit <= 4'h0;
-            tx_cnt <= 16'h0;
+            tx_bit      <= 4'h0;
+            tx_cnt      <= 16'h0;
             tx_busy_reg <= 1'b0;
-            tx_out_reg <= 1'b1;
+            tx_out_reg  <= 1'b1;
         end else begin
             if(!tx_busy_reg) begin
-                tx_out_reg <= 1'b1;
+                tx_out_reg      <= 1'b1;
                 if(tx_start) begin
                     tx_busy_reg <= 1'b1;
                     tx_data_reg <= wr_data[7:0];
-                    tx_bit    <= 4'h0;
-                    tx_cnt    <= 16'h0;
-                    tx_out_reg <= 1'b0;
+                    tx_bit      <= 4'h0;
+                    tx_cnt      <= 16'h0;
+                    tx_out_reg  <= 1'b0;
                 end
             end else begin
                 if(tx_cnt == CLK_per_bit - 1) begin
                     tx_cnt <= 16'h0;
                     if(tx_bit == 4'h9) begin
                         tx_busy_reg <= 1'b0;
-                        tx_out_reg <= 1'b1;
+                        tx_out_reg  <= 1'b1;
                     end else begin
-                        tx_bit <= tx_bit + 1;
+                        tx_bit      <= tx_bit + 1;
                         if (tx_bit == 4'h8) begin
                             tx_out_reg <= 1'b1;
                         end else begin
@@ -110,10 +110,10 @@ module axi_uart #(
     reg [RX_FIFO_AW-1:0] rx_rd_ptr;
     reg [RX_FIFO_AW:0]   rx_count;
 
-    wire rx_empty = (rx_count == 0);
-    wire rx_full  = (rx_count == RX_FIFO_DEPTH);
-    wire rx_pop   = rd_en && (rd_addr[7:0] == 8'h04) && !rx_empty;
-    wire rx_push  = (rx_state == RX_STOP) && (rx_cnt == 0);
+    wire rx_empty   = (rx_count == 0);
+    wire rx_full    = (rx_count == RX_FIFO_DEPTH);
+    wire rx_pop     = rd_en && (rd_addr[7:0] == 8'h04) && !rx_empty;
+    wire rx_push    = (rx_state == RX_STOP) && (rx_cnt == 0);
     wire rx_do_push = rx_push && (!rx_full || rx_pop);
 
     always @(posedge clk) begin
@@ -132,22 +132,24 @@ module axi_uart #(
                 end
                 RX_START: begin
                     if (rx_cnt == 0) begin
-                        rx_cnt   <= CLK_per_bit - 1;
-                        rx_bit   <= 3'd0;
-                        rx_state <= RX_DATA;
+                        rx_cnt      <= CLK_per_bit - 1;
+                        rx_bit      <= 3'd0;
+                        rx_state    <= RX_DATA;
                     end else rx_cnt <= rx_cnt - 1;
                 end
                 RX_DATA: begin
                     if (rx_cnt == 0) begin
                         rx_shift[rx_bit] <= rx;
-                        rx_cnt <= CLK_per_bit - 1;
-                        if (rx_bit == 3'd7) rx_state <= RX_STOP;
-                        else                rx_bit <= rx_bit + 3'd1;
+                        rx_cnt           <= CLK_per_bit - 1;
+                        if (rx_bit == 3'd7) 
+                        rx_state <= RX_STOP;
+                        else                
+                        rx_bit   <= rx_bit + 3'd1;
                     end else rx_cnt <= rx_cnt - 1;
                 end
                 RX_STOP: begin
                     if (rx_cnt == 0) begin
-                        rx_state <= RX_IDLE;
+                        rx_state   <= RX_IDLE;
                     end else rx_cnt <= rx_cnt - 1;
                 end
             endcase
@@ -172,8 +174,8 @@ module axi_uart #(
                 end
                 2'b11: begin
                     rx_fifo[rx_wr_ptr] <= rx_shift;
-                    rx_wr_ptr <= rx_wr_ptr + 1'b1;
-                    rx_rd_ptr <= rx_rd_ptr + 1'b1;
+                    rx_wr_ptr          <= rx_wr_ptr + 1'b1;
+                    rx_rd_ptr          <= rx_rd_ptr + 1'b1;
                 end
                 default: ;
             endcase
